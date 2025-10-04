@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do app</title>
+</head>
+<body>
+    <h2> REGISTER </h2>
+    <form onsubmit = "register(); return false;">
+        Username : <input type="text" id="register-username"><br>
+        Password : <input type="password" id="register-password"><br>
+        <button type="submit">REGISTER</button>
+    </form>
+
+    <h2>LOGIN</h2>
+    <form onsubmit="login(); return false;">
+        Username : <input type="text" id="login-username"><br>
+        Password : <input type="password" id="login-password"><br>
+        <button type="submit">LOGIN</button>
+    </form>
+
+    <script>
+        //Asynchronous function to handle user registration
+        async function register() {
+            //RETRIEVE username and password from the form inputs
+            const username = document.getElementById('register-username').value;
+            const password = document.getElementById('register-password').value;
+            // Make a HTTP POST request to the '/register' endpoint
+            const response = await fetch('/register', {
+                method: 'POST', //Specifies the HTTP method
+                headers : { // set the headers for the request
+                     'Content-Type' : 'application/json' // Indicates that body in JSON
+                },
+                body: JSON.stringify({ username, password }) // convert username and password into  ajSON string format
+            });
+            // check if the HTTP response stautus indicates success.
+            if(response.ok){
+                alert("Registration Successful, Please LOGIN");
+            } else {
+                const message = await response.text();
+                alert (message);
+            }
+        }
+
+        //Asynchronous function to handle user login page.
+        async function login() {
+            //RETRIEVE username and password from the form inputs
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            // Make a HTTP POST request to the '/register' endpoint
+            const response = await fetch('/login', {
+                method: 'POST', //Specifies the HTTP method
+                headers : { // set the headers for the request
+                     'Content-Type' : 'application/json' // Indicates that body in JSON
+                },
+                body: JSON.stringify({ username, password }) // convert username and password into  ajSON string format
+            });
+
+            alert(await response.text()); //Display the response text as an alert.
+        }
+    </script>   
+</body>
+</html>

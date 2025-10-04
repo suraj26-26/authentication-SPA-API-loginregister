@@ -1,0 +1,24 @@
+MONGODB SETUP :
+1. create a new folder -> initialize node.js project { `npm init -y` } 
+2. Install all requirements NPM packages -> {`npm install express mongoose dotenv bcryptjs`}
+3. bcrypt means for hashing and checking passwords.
+4. create Folders and Files -> Folders { models and public }
+                               Files outside Folders {1 .env ,2 database.js, 3 app.js }
+
+BACKEND SETUP :
+1. User Model ( models/ User.js ) -> Create a user model to handle registrations and logins. ->  
+2. Routes setup (app.js) -> Set up your Express Application and routes for user management and todo tasks.
+
+
+FRONTEND SETUP :
+
+1. HTML & JAVASCRIPT -> public/index.html -> create a simple HTML form for login and registration inside the public folder.
+
+
+TESTING : 
+
+1. Running mongodb -> Run this in command window -> `mongod`
+2. Run your NODE JS application -> Vs code terminal -> `node app.js`
+3. to do login -> Open the browser -> copy url as http://localhost:3000 -> open Console from developer option
+
+
